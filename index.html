@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | 美容室向け接客サポートアプリ 開発パートナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1C2E28;
+    --forest-light:#2E4A3D;
+    --mirror:#F2EFE9;
+    --mirror-shadow:#DCE3DE;
+    --mint:#8FBCA4;
+    --steel:#A8B5B0;
+    --text:#24302A;
+    --text-soft:#5B6862;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    color:var(--text);
+    background:var(--mirror);
+    line-height:1.85;
+    font-weight:400;
+    letter-spacing:0.02em;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Old Mincho', serif;
+    font-weight:700;
+    letter-spacing:0.06em;
+    color:var(--forest);
+  }
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(143,188,164,0.25), transparent 55%),
+      radial-gradient(circle at 15% 85%, rgba(168,181,176,0.3), transparent 50%),
+      linear-gradient(160deg, var(--forest) 0%, var(--forest-light) 55%, #223A31 100%);
+    overflow:hidden;
+    padding:120px 24px 100px;
+  }
+  .mirror-circle{
+    position:absolute;
+    border-radius:50%;
+    background:
+      linear-gradient(135deg, rgba(242,239,233,0.15), rgba(242,239,233,0.02) 60%);
+    border:1px solid rgba(242,239,233,0.15);
+  }
+  .mc1{width:520px;height:520px;top:-160px;right:-140px;}
+  .mc2{width:280px;height:280px;bottom:-80px;left:-60px;border:1px solid rgba(143,188,164,0.25);}
+  .mc3{width:140px;height:140px;top:20%;left:8%;border:1px solid rgba(242,239,233,0.12);}
+
+  .hero-inner{position:relative;z-index:2;max-width:820px;text-align:center;color:var(--mirror);}
+  .hero-tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:0.35em;
+    color:var(--mint);
+    border:1px solid rgba(143,188,164,0.5);
+    padding:6px 18px;
+    border-radius:30px;
+    margin-bottom:32px;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+  }
+  .hero h1{
+    color:var(--mirror);
+    font-size:clamp(30px, 5vw, 52px);
+    line-height:1.6;
+    margin-bottom:28px;
+  }
+  .hero h1 span{color:var(--mint);}
+  .hero p.lead{
+    font-size:15px;
+    color:#D8DED9;
+    max-width:600px;
+    margin:0 auto 44px;
+    letter-spacing:0.05em;
+  }
+  .hero .from{
+    font-size:13px;
+    color:var(--steel);
+    letter-spacing:0.15em;
+  }
+  .scroll-hint{
+    position:absolute;
+    bottom:36px;left:50%;transform:translateX(-50%);
+    width:1px;height:60px;
+    background:linear-gradient(to bottom, rgba(242,239,233,0.6), transparent);
+    z-index:2;
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section{padding:110px 0;position:relative;}
+  .section-head{margin-bottom:64px;text-align:center;}
+  .section-eyebrow{
+    display:block;
+    font-size:12px;
+    letter-spacing:0.3em;
+    color:var(--mint);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(24px,3.2vw,34px);}
+
+  /* ===== 理解セクション ===== */
+  .understand{background:var(--mirror);}
+  .understand-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .understand-visual{
+    position:relative;
+    height:340px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .understand-visual .ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--steel);
+  }
+  .understand-visual .r1{width:300px;height:300px;}
+  .understand-visual .r2{width:220px;height:220px;border-color:var(--mint);}
+  .understand-visual .r3{width:140px;height:140px;background:linear-gradient(135deg, var(--forest), var(--forest-light));}
+  .understand-visual .r3::after{
+    content:'"';
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Zen Old Mincho',serif;
+    font-size:64px;
+    color:var(--mirror);
+    line-height:1;
+  }
+  .understand-text p{
+    font-size:15.5px;
+    color:var(--text-soft);
+    margin-bottom:20px;
+  }
+  .understand-text strong{
+    color:var(--forest);
+    font-weight:700;
+  }
+  .keyword-line{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:28px;
+  }
+  .keyword-line span{
+    font-size:12.5px;
+    background:#fff;
+    border:1px solid var(--mirror-shadow);
+    padding:6px 14px;
+    border-radius:20px;
+    color:var(--forest-light);
+  }
+
+  /* ===== 価値セクション ===== */
+  .value{background:linear-gradient(180deg, #EAE9E2 0%, var(--mirror) 100%);}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .value-card{
+    background:#fff;
+    border-radius:4px;
+    padding:38px 30px;
+    border-top:3px solid var(--forest);
+    box-shadow:0 20px 40px -30px rgba(28,46,40,0.4);
+    transition:transform .3s ease;
+  }
+  .value-card:hover{transform:translateY(-6px);}
+  .value-num{
+    font-family:'Zen Old Mincho',serif;
+    font-size:13px;
+    color:var(--mint);
+    letter-spacing:0.2em;
+    margin-bottom:16px;
+    display:block;
+  }
+  .value-card h3{font-size:18px;margin-bottom:14px;}
+  .value-card p{font-size:14px;color:var(--text-soft);}
+
+  /* ===== 進め方 ===== */
+  .flow{background:var(--forest);color:var(--mirror);}
+  .flow .section-head h2{color:var(--mirror);}
+  .flow .section-eyebrow{color:var(--mint);}
+  .flow-steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  .flow-steps::before{
+    content:'';
+    position:absolute;
+    top:26px;left:8%;right:8%;
+    height:1px;
+    background:rgba(242,239,233,0.25);
+    z-index:0;
+  }
+  .flow-step{position:relative;z-index:1;text-align:center;padding:0 14px;}
+  .flow-dot{
+    width:54px;height:54px;
+    border-radius:50%;
+    background:var(--forest-light);
+    border:1px solid var(--mint);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 22px;
+    font-family:'Zen Old Mincho',serif;
+    font-size:18px;
+    color:var(--mint);
+  }
+  .flow-step h3{
+    color:var(--mirror);
+    font-size:15.5px;
+    margin-bottom:10px;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:700;
+  }
+  .flow-step p{font-size:12.5px;color:#C9D2CC;}
+
+  /* ===== closing ===== */
+  .closing{
+    background:var(--mirror);
+    text-align:center;
+  }
+  .closing-card{
+    background:linear-gradient(135deg, #fff, var(--mirror-shadow));
+    border-radius:6px;
+    padding:70px 40px;
+    box-shadow:0 30px 60px -40px rgba(28,46,40,0.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .closing-card::before{
+    content:'';
+    position:absolute;
+    width:400px;height:400px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(143,188,164,0.25), transparent 70%);
+    top:-200px;right:-150px;
+  }
+  .closing h2{font-size:clamp(22px,3vw,30px);margin-bottom:20px;position:relative;}
+  .closing p{color:var(--text-soft);font-size:14.5px;margin-bottom:36px;position:relative;max-width:520px;margin-left:auto;margin-right:auto;}
+  .cta-btn{
+    display:inline-block;
+    background:var(--forest);
+    color:var(--mirror);
+    padding:17px 48px;
+    border-radius:30px;
+    font-size:14.5px;
+    letter-spacing:0.15em;
+    position:relative;
+    transition:background .3s ease;
+  }
+  .cta-btn:hover{background:var(--forest-light);}
+  .closing-note{
+    margin-top:26px;
+    font-size:12px;
+    color:var(--steel);
+    letter-spacing:0.1em;
+  }
+
+  footer{
+    padding:36px 0;
+    text-align:center;
+    font-size:12px;
+    letter-spacing:0.15em;
+    color:var(--steel);
+    background:var(--mirror);
+    border-top:1px solid var(--mirror-shadow);
+  }
+
+  @media (max-width:820px){
+    .understand-box{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+    .flow-steps{grid-template-columns:1fr 1fr;row-gap:44px;}
+    .flow-steps::before{display:none;}
+  }
+  @media (max-width:520px){
+    .value-grid{grid-template-columns:1fr;}
+    .flow-steps{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .closing-card{padding:50px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="mirror-circle mc1"></div>
+  <div class="mirror-circle mc2"></div>
+  <div class="mirror-circle mc3"></div>
+  <div class="hero-inner">
+    <span class="hero-tag">PROPOSAL FROM KAIROS</span>
+    <h1>言葉にならない要望を汲み取る仕事は、<br><span>カウンセリングも、開発も同じ</span>だと思います。</h1>
+    <p class="lead">
+      美容室向け接客サポートアプリの開発サポートについて、Web制作・システム開発チーム「Kairos」よりご提案いたします。
+      鏡の前で交わされる対話と同じ丁寧さで、コードと向き合います。
+    </p>
+    <p class="from">Kairos ── Web制作・システム開発チーム</p>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">UNDERSTANDING</span>
+      <h2>このプロダクトが向き合っている課題</h2>
+    </div>
+    <div class="understand-box">
+      <div class="understand-visual">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+      </div>
+      <div class="understand-text">
+        <p>
+          美容室のカウンセリングは、お客様自身も明確に言語化できていない「なりたい姿」を、
+          対話の中で少しずつ形にしていく繊細な仕事です。<strong>このアプリは、その繊細さをテクノロジーで支えようとしている</strong>と理解しています。
+        </p>
+        <p>
+          今はまだモニター導入に向けた開発・改善の途中段階。機能追加や不具合対応、API連携やデータ管理など、
+          <strong>一つひとつの実装が「現場でどう使われるか」に直結するフェーズ</strong>だと感じています。
+        </p>
+        <p>
+          だからこそ必要なのは、仕様書通りに作るだけの開発者ではなく、
+          <strong>サロンの現場感覚を汲み取りながら、React / Next.js / TypeScriptで着実に形にできるパートナー</strong>だと考えています。
+        </p>
+        <div class="keyword-line">
+          <span>React / Next.js / TypeScript</span>
+          <span>API連携・データ設計</span>
+          <span>継続的な機能改善</span>
+          <span>AI機能への関心</span>
+          <span>フルリモート・継続案件</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">WHAT KAIROS OFFERS</span>
+      <h2>Kairosがご提供できること</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-num">01</span>
+        <h3>実装力のある開発サポート</h3>
+        <p>React・Next.js・TypeScriptを用いた業務アプリ開発の経験を活かし、機能追加・改善・不具合対応を着実に進めます。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">02</span>
+        <h3>API連携・データ設計</h3>
+        <p>外部API連携やデータ構造の設計・整理にも対応。将来の機能拡張を見据えた無理のない実装を心がけます。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">03</span>
+        <h3>現場を想像する姿勢</h3>
+        <p>サロンでの実運用を意識し、「使う人の負担にならないか」を常に問いながら改善提案を行います。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">04</span>
+        <h3>AI機能への探究心</h3>
+        <p>接客支援にAI機能を組み込む可能性にも関心を持ち、アイデア段階からディスカッションに参加できます。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-num">05</span>
+        <h3>継続伴走できる体制</h3>
+        <p>単発の作業ではなく、モニター導入後の改善サイクルまで見据えた、長期的な開発パートナーとして関わります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-eyebrow">PROCESS</span>
+      <h2>ご相談から稼働までの流れ</h2>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-dot">01</div>
+        <h3>オンライン顔合わせ</h3>
+        <p>30〜60分ほど、経験や人柄をお伝えしながらプロダクトについて伺います。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">02</div>
+        <h3>担当範囲・稼働のすり合わせ</h3>
+        <p>週あたりの稼働可能時間や担当範囲、報酬について相談しながら決めていきます。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">03</div>
+        <h3>トライアル開発</h3>
+        <p>小さめのタスクから着手し、開発の進め方やコミュニケーションの相性を確認します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">04</div>
+        <h3>継続的な伴走</h3>
+        <p>モニター導入・改善サイクルに合わせ、フルリモートで継続的に開発をサポートします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-card">
+      <h2>まずは、30分ほどお話しさせてください。</h2>
+      <p>
+        自己紹介、週あたりの稼働可能時間、これまでの開発経験、本案件で活かせそうな経験をお伝えのうえ、
+        プロダクトへの理解をすり合わせるところから始められればと思います。
+      </p>
+      <a href="#" class="cta-btn">Kairosに相談する</a>
+      <div class="closing-note">KAIROS / Web制作・システム開発チーム</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Kairos ── Web制作・システム開発チーム
+</footer>
+
+</body>
+</html>
